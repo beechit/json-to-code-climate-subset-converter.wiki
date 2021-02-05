@@ -17,7 +17,7 @@ When you've installed and configured one (or multiple) QA tools, please take a l
 
 ## Example GitLab CI/CD configuration setup
 
-Please refer to the GitLab CI/CD configuration example if you're looking for a detailed setup, with all supported tools including: [GitLab CI CD configuration](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/GitLab-CI-CD-configuration).
+Please refer to the GitLab CI/CD configuration example if you're looking for a detailed setup, with all supported tools included: [GitLab CI CD configuration](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/GitLab-CI-CD-configuration).
 
 ## Docker support
 
