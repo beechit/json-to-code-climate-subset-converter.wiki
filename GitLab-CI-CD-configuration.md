@@ -19,6 +19,7 @@ Define the code quality tools under their own parameters. We've included example
 - [PHPLint configuration](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/How-to-install-and-setup-PHPLint#gitlab-cicd-configuration)
 - [PHPStan configuration](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/How-to-install-and-setup-PHPStan#gitlab-cicd-configuration)
 - [Psalm configuration](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/How-to-install-and-setup-Psalm#gitlab-cicd-configuration)
+- [PHP-CS-Fixer configuration](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/How-to-install-and-setup-PHP-CS-Fixer#gitlab-cicd-configuration)
 
 ## Example .gitlab-ci.yml
 
@@ -79,6 +80,16 @@ Phan:
       - phan.json
     when: always
 
+PHP-CS-Fixer:
+  stage: Code quality
+  allow_failure: true
+  script:
+    - ./vendor/bin/php-cs-fixer fix --allow-risky=yes --format=gitlab --dry-run > phpcsfixer.json
+  artifacts:
+    paths:
+      - phpcsfixer.json
+    when: always
+
 CodeQuality:
   stage: Code quality converter
   dependencies:
@@ -88,8 +99,9 @@ CodeQuality:
     - Psalm
     - PHP_CodeSniffer
     - Phan
+    - PHP-CS-Fixer
   script:
-    - ./vendor/bin/converter convert --phplint --phplint-json-file=phplint.json --psalm --psalm-json-file=psalm.json --phpstan --phpstan-json-file=phpstan.json --php_codesniffer --php_codesniffer-json-file=phpcs.json --phan --phan-json-file=phan.json
+    - ./vendor/bin/converter convert --phplint --phplint-json-file=phplint.json --psalm --psalm-json-file=psalm.json --phpstan --phpstan-json-file=phpstan.json --php_codesniffer --php_codesniffer-json-file=phpcs.json --phan --phan-json-file=phan.json --php-cs-fixer --php-cs-fixer-json-file=phpcsfixer.json
   artifacts:
     reports:
       codequality: code-climate.json
