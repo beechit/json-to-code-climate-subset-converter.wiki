@@ -15,10 +15,10 @@ According to https://github.com/FriendsOfPHP/PHP-CS-Fixer/issues/5352#issuecomme
 ## CLI usage
 
 ```sh
-./vendor/bin/php-cs-fixer fix --allow-risky=yes --format=gitlab --dry-run > phpcsfixer.json
+./vendor/bin/php-cs-fixer fix --allow-risky=yes --format=gitlab --dry-run > php-cs-fixer.json
 ```
 
-We run PHP-CS-Fixer according to it's `.php_cs` file. We output the GitLab formatted output to a JSON-file called `phpcsfixer.json`. We use the `--dry-run` option so no files are changed, only highlighted.
+We run PHP-CS-Fixer according to it's `.php_cs` file. We output the GitLab formatted output to a JSON-file called `php-cs-fixer.json`. We use the `--dry-run` option so no files are changed, only highlighted.
 
 ## GitLab CI/CD configuration
 
@@ -27,10 +27,10 @@ PHP-CS-Fixer:
   stage: Code quality
   allow_failure: true
   script:
-    - ./vendor/bin/php-cs-fixer fix --allow-risky=yes --format=gitlab --dry-run > phpcsfixer.json
+    - ./vendor/bin/php-cs-fixer fix --allow-risky=yes --format=gitlab --dry-run > php-cs-fixer.json
   artifacts:
     paths:
-      - phpcsfixer.json
+      - php-cs-fixer.json
     when: always
 ```
 
