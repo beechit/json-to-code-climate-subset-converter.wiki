@@ -8,6 +8,10 @@ https://cs.symfony.com or https://github.com/FriendsOfPHP/PHP-CS-Fixer
 composer require friendsofphp/php-cs-fixer --dev
 ```
 
+## Important note
+
+According to https://github.com/FriendsOfPHP/PHP-CS-Fixer/issues/5352#issuecomment-743149029 PHP-CS-Fixer's GitLab format doesn't respect the lines, so they are always set to `0`.
+
 ## CLI usage
 
 ```sh
