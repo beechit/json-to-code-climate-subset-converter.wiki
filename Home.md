@@ -10,6 +10,7 @@ If your project uses any of the following tools, please take a look at their ded
 - [How to install and setup PHPLint](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/How-to-install-and-setup-PHPLint)
 - [How to install and setup PHPStan](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/How-to-install-and-setup-PHPStan)
 - [How to install and setup Psalm](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/How-to-install-and-setup-Psalm)
+- [How to install and setup PHP-CS-Fixer](https://github.com/beechit/json-to-code-climate-subset-converter/wiki/How-to-install-and-setup-PHP-CS-Fixer)
 
 ## Setup code quality converter
 
