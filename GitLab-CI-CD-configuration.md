@@ -84,10 +84,10 @@ PHP-CS-Fixer:
   stage: Code quality
   allow_failure: true
   script:
-    - ./vendor/bin/php-cs-fixer fix --allow-risky=yes --format=gitlab --dry-run > phpcsfixer.json
+    - ./vendor/bin/php-cs-fixer fix --allow-risky=yes --format=gitlab --dry-run > php-cs-fixer.json
   artifacts:
     paths:
-      - phpcsfixer.json
+      - php-cs-fixer.json
     when: always
 
 CodeQuality:
@@ -101,7 +101,7 @@ CodeQuality:
     - Phan
     - PHP-CS-Fixer
   script:
-    - ./vendor/bin/converter convert --phplint --phplint-json-file=phplint.json --psalm --psalm-json-file=psalm.json --phpstan --phpstan-json-file=phpstan.json --php_codesniffer --php_codesniffer-json-file=phpcs.json --phan --phan-json-file=phan.json --php-cs-fixer --php-cs-fixer-json-file=phpcsfixer.json
+    - ./vendor/bin/converter convert --phplint --phplint-json-file=phplint.json --psalm --psalm-json-file=psalm.json --phpstan --phpstan-json-file=phpstan.json --php_codesniffer --php_codesniffer-json-file=phpcs.json --phan --phan-json-file=phan.json --php-cs-fixer --php-cs-fixer-json-file=php-cs-fixer.json
   artifacts:
     reports:
       codequality: code-climate.json
