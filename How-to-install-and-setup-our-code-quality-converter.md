@@ -21,6 +21,7 @@ We run the converter from the project root, without any tools enabled. Each tool
 - `./vendor/bin/converter convert --phan`
 - `./vendor/bin/converter convert --phpcs`
 - `./vendor/bin/converter convert --phplint`
+- `./vendor/bin/converter convert --php-cs-fixer`
 
 Each tool also has their respective flags for their JSON input files:
 
@@ -29,6 +30,7 @@ Each tool also has their respective flags for their JSON input files:
 - `./vendor/bin/converter convert --phan --phan-json-file=path/to/file.json`
 - `./vendor/bin/converter convert --phpcs --phpcs-json-file=path/to/file.json`
 - `./vendor/bin/converter convert --phplint --phplint-json-file=path/to/file.json`
+- `./vendor/bin/converter convert --php-cs-fixer --php-cs-fixer-json-file=path/to/file.json`
 
 ## GitLab CI/CD configuration
 
@@ -44,8 +46,9 @@ CodeQuality:
     - Psalm
     - PHP_CodeSniffer
     - Phan
+    - PHP-CS-Fixer
   script:
-    - ./vendor/bin/converter convert --phplint --phplint-json-file=phplint.json --psalm --psalm-json-file=psalm.json --phpstan --phpstan-json-file=phpstan.json --php_codesniffer --php_codesniffer-json-file=phpcs.json --phan --phan-json-file=phan.json
+    - ./vendor/bin/converter convert --phplint --phplint-json-file=phplint.json --psalm --psalm-json-file=psalm.json --phpstan --phpstan-json-file=phpstan.json --php_codesniffer --php_codesniffer-json-file=phpcs.json --phan --phan-json-file=phan.json --php-cs-fixer --php-cs-fixer-json-file=phpcsfixer.json
   artifacts:
     reports:
       codequality: code-climate.json
